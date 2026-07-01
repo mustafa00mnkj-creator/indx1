@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة بايت | Byte Platform</title>
+    <!-- FontAwesome للأيقونات وخط البكسل من جوجل -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        /* --- الألوان الأساسية والثيم العام --- */
+        :root {
+            --bg-color: #0b071e;
+            --card-bg: rgba(22, 15, 51, 0.65);
+            --primary-purple: #7b2cbf;
+            --light-purple: #9d4edd;
+            --deep-purple: #240046; 
+            --neon-glow: rgba(157, 78, 221, 0.5); 
+            --text-color: #ffffff;
+            --success-color: #2ed573;
+            --glitch-cyan: #00f0ff;
+            --glitch-magenta: #ff0055;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 20%, #241442 0%, var(--bg-color) 70%);
+            padding-top: 75px;
+        }
+
+        /* --- الهيدر المتوازن والمطور بالكامل --- */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: rgba(11, 7, 30, 0.95); backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 0 5%; display: flex; justify-content: space-between; align-items: center;
+            z-index: 100; border-bottom: 2px solid var(--primary-purple);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            height: 85px;
+        }
+
+        /* [يمين الهيدر] قائمة التنقل الذكية */
+        .header-right-nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex: 1;
+        }
+        .nav-link {
+            color: #b3b0cb;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+        .nav-link:hover {
+            color: #fff;
+            background: rgba(157, 78, 221, 0.1);
+            text-shadow: 0 0 8px var(--neon-glow);
+        }
+
+        /* [وسط الهيدر] حاوية الشعار المركزي بنمط البكسل الفخم */
+        .header-center-logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex: 2;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+            /* أنيميشن الطفو المستمر للأعلى والأسفل بخفة وسلاسة */
+            animation: pixelFloat 3s infinite ease-in-out;
+        }
+
+        /* تصميم المونوغرام BY المبكسل (Pixel Art Style) */
+        .brand-monogram {
+            font-family: 'Press Start 2P', monospace; /* خط بكسل مخصص */
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffffff;
+            position: relative;
+            display: inline-block;
+            /* حواف حادة وتأثير ظل بكسلي */
+            text-shadow: 3px 3px 0px var(--primary-purple);
+            padding: 0 5px;
+            /* أنيميشن النبض الضوئي المستمر */
+            animation: pulseGlow 2s infinite ease-in-out;
+        }
+
+        /* تأثير الـ Cyber Glitch التفاعلي للشعار المبكسل عند الـ Hover */
+        .logo-container:hover .brand-monogram {
+            animation: glitchEffect 0.2s linear infinite;
+            text-shadow: 3px -3px var(--glitch-cyan), -3px 3px var(--glitch-magenta);
+        }
+
+        /* اسم الشركة الفني بتأثير بكسل مدمج ولماع */
+        .brand-text {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            position: relative;
+            margin-right: 12px;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.8);
+            letter-spacing: 1px;
+        }
+
+        .brand-text span {
+            color: var(--light-purple);
+            text-shadow: 2px 2px 0px #000, 0 0 10px rgba(157, 78, 221, 0.6);
+        }
+
+        /* إضافة لمعة البرق الخاطفة المستمرة (Metallic Shine) على النص */
+        .brand-text::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 40%; height: 100%;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0) 100%);
+            animation: shineSweep 4s infinite ease-in-out 1s;
+        }
+
+        /* [يسار الهيدر] الملف الشخصي والسلة */
+        .header-left-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 20px;
+            flex: 1;
+        }
+
+        /* --- سيناريو حركات أنيميشن الشعار المتقدمة (Keyframes) --- */
+        @keyframes pixelFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); } /* حركة خفيفة وذكية للأعلى */
+        }
+        @keyframes pulseGlow {
+            0%, 100% { filter: drop-shadow(0 0 2px var(--primary-purple)); }
+            50% { filter: drop-shadow(0 0 12px var(--light-purple)) brightness(1.2); }
+        }
+        @keyframes shineSweep {
+            0% { left: -100%; }
+            15% { left: 150%; }
+            100% { left: 150%; }
+        }
+        @keyframes glitchEffect {
+            0% { transform: translate(0) skew(0deg); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+        
+        /* باقي تنسيقات الهيدر والملف الشخصي */
+        .user-profile { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; background: rgba(255,255,255,0.05); padding: 5px 12px; border-radius: 15px; border: 1px solid rgba(157, 78, 221, 0.2); }
+        .user-profile img { width: 25px; height: 25px; border-radius: 50%; }
+
+        .cart-icon-container {
+            position: relative; cursor: pointer; font-size: 1.4rem; color: white; transition: 0.3s;
+        }
+        .cart-icon-container:hover { color: var(--light-purple); }
+        .cart-badge {
+            position: absolute; top: -10px; right: -12px;
+            background: var(--primary-purple); color: white; font-size: 0.75rem;
+            width: 20px; height: 20px; border-radius: 50%; display: flex;
+            justify-content: center; align-items: center; font-weight: bold;
+        }
+
+        /* --- أنيميشن الباكراوند --- */
+        .stars-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        .star { position: absolute; background: white; border-radius: 50%; animation: blink var(--duration) infinite ease-in-out; opacity: var(--opacity); }
+        @keyframes blink { 0%, 100% { opacity: 0.2; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.2); } }
+
+        /* --- واجهة الترحيب --- */
+        .hero { text-align: center; padding: 40px 20px 15px 20px; }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 10px; background: linear-gradient(45deg, #fff, var(--neon-glow)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;}
+        .btn-google-login {
+            background: white; color: #333; padding: 10px 20px; border-radius: 20px; font-weight: bold;
+            border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; margin-top: 15px; transition: 0.3s;
+        }
+        .btn-google-login:hover { transform: scale(1.05); background: #f1f1f1; }
+
+        /* --- شريط متحرك مصلح وناعم --- */
+        .ticker-container {
+            width: 100%;
+            background: linear-gradient(90deg, #0d051a, var(--deep-purple), #0d051a);
+            border-top: 1px solid rgba(157, 78, 221, 0.25);
+            border-bottom: 1px solid rgba(157, 78, 221, 0.25);
+            box-shadow: 0 0 15px rgba(60, 9, 108, 0.4);
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 14px 0;
+            cursor: pointer;
+            margin: 20px 0;
+            position: relative;
+            display: flex;
+        }
+        .ticker-container:hover {
+            background: linear-gradient(90deg, #120724, #3c096c, #120724);
+            box-shadow: 0 0 20px rgba(123, 44, 191, 0.5);
+        }
+        .ticker-wrapper {
+            display: flex;
+            width: max-content;
+            animation: tickerMoveLeftToRight 25s linear infinite;
+        }
+        .ticker-text {
+            display: inline-block;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.95);
+            text-shadow: 0 0 8px var(--neon-glow);
+            padding-left: 50px;
+        }
+        .ticker-text i { margin: 0 10px; color: #c77dff; opacity: 0.8; }
+        @keyframes tickerMoveLeftToRight {
+            0% { transform: translate3d(-50%, 0, 0); }
+            100% { transform: translate3d(0%, 0, 0); }
+        }
+
+        /* --- المنتجات والخدمات --- */
+        .services-container { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
+        .section-title { text-align: center; font-size: 2rem; margin-bottom: 30px; position: relative;}
+        .section-title::after { content: ''; display: block; width: 60px; height: 3px; background: var(--light-purple); margin: 10px auto; border-radius: 2px; }
+        
+        .filter-buttons { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .filter-btn { background: rgba(255, 255, 255, 0.05); color: #b3b0cb; border: 1px solid rgba(157, 78, 221, 0.3); padding: 8px 20px; border-radius: 20px; cursor: pointer; font-weight: 600; transition: 0.3s; }
+        .filter-btn.active, .filter-btn:hover { background: var(--primary-purple); color: white; border-color: var(--light-purple); box-shadow: 0 0 15px rgba(123, 44, 191, 0.4); }
+
+        .grid-services { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        
+        /* --- الكاردات الزجاجية الشفافة المتحركة --- */
+        .card { 
+            background: var(--card-bg); 
+            backdrop-filter: blur(8px); 
+            -webkit-backdrop-filter: blur(8px); 
+            border: 1px solid rgba(255, 255, 255, 0.08); 
+            border-radius: 18px; 
+            padding: 35px 20px; 
+            text-align: center; 
+            position: relative; 
+            overflow: hidden; 
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+        .card::before {
+            content: ''; position: absolute; top: 0; left: -150%; width: 50%; height: 100%;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg); transition: left 0.6s cubic-bezier(0.25, 1, 0.5, 1); z-index: 2; pointer-events: none;
+        }
+        .card:hover { transform: translateY(-8px); }
+        .card:hover::before { left: 150%; }
+        
+        /* تأثيرات التوهج الخلفي الملون عند الـ Hover */
+        .card[data-brand="steam"]:hover { border-color: #1b2838; box-shadow: 0 10px 25px rgba(27, 40, 56, 0.5); }
+        .card[data-brand="playstation"]:hover { border-color: #003087; box-shadow: 0 10px 25px rgba(0, 48, 135, 0.5); }
+        .card[data-brand="xbox"]:hover { border-color: #107c10; box-shadow: 0 10px 25px rgba(16, 124, 16, 0.5); }
+        .card[data-brand="windows"]:hover { border-color: #0078d4; box-shadow: 0 10px 25px rgba(0, 120, 212, 0.4); }
+        .card[data-brand="telegram"]:hover { border-color: #0088cc; box-shadow: 0 10px 25px rgba(0, 136, 204, 0.5); }
+        .card[data-brand="discord"]:hover { border-color: #5865f2; box-shadow: 0 10px 25px rgba(88, 101, 242, 0.5); }
+        .card[data-brand="youtube"]:hover { border-color: #ff0000; box-shadow: 0 10px 25px rgba(255, 0, 0, 0.4); }
+        .card[data-brand="canva"]:hover { border-color: #00c4cc; box-shadow: 0 10px 25px rgba(0, 196, 204, 0.4); }
+        .card[data-brand="ai"]:hover { border-color: #10a37f; box-shadow: 0 10px 25px rgba(16, 163, 127, 0.4); }
+        .card[data-brand="users"]:hover { border-color: #ff0055; box-shadow: 0 10px 25px rgba(255, 0, 85, 0.5); }
+
+        .card i { font-size: 3rem; color: var(--light-purple); margin-bottom: 15px; transition: transform 0.4s ease; }
+        .card:hover i { transform: scale(1.05); }
+        .card h3 { font-size: 1.4rem; margin-bottom: 10px; }
+        .card p { font-size: 0.95rem; color: #a4a0c6; margin-bottom: 20px; min-height: 45px; }
+
+        .btn-add-cart { position: relative; z-index: 3; background: rgba(157, 78, 221, 0.15); border: 1px solid var(--light-purple); color: white; padding: 8px 20px; border-radius: 15px; font-size: 0.9rem; font-weight: bold; cursor: pointer; transition: 0.3s; display: inline-flex; align-items: center; gap: 8px; width: 80%; justify-content: center; }
+        .btn-add-cart:hover { background: var(--primary-purple); }
+
+        .stock-badge { position: absolute; top: 15px; left: 15px; background: rgba(46, 213, 115, 0.12); color: var(--success-color); padding: 4px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: bold; border: 1px solid rgba(46, 213, 115, 0.2); z-index: 3; }
+
+        /* --- قسم الأسئلة العامة (FAQ) --- */
+        .faq-section { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        .faq-item { background: var(--card-bg); border: 1px solid rgba(157, 78, 221, 0.2); border-radius: 12px; margin-bottom: 15px; overflow: hidden; }
+        .faq-question { padding: 18px 20px; font-weight: bold; font-size: 1.1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: 0.3s; }
+        .faq-question:hover { background: rgba(157, 78, 221, 0.1); }
+        .faq-answer { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; color: #b3b0cb; font-size: 0.95rem; line-height: 1.6; }
+        .faq-item.active .faq-answer { padding: 15px 20px; border-top: 1px solid rgba(157, 78, 221, 0.1); }
+        .faq-icon { transition: 0.3s; }
+        .faq-item.active .faq-icon { transform: rotate(180deg); color: var(--light-purple); }
+
+        /* --- قسم تقييمات العملاء --- */
+        .reviews-section { max-width: 1000px; margin: 50px auto; padding: 0 20px; text-align: center; }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 25px; text-align: right; }
+        .review-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 15px; border-right: 4px solid var(--success-color); }
+        .review-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .review-header strong { font-size: 1rem; color: white; }
+        .review-stars { color: #ffb13b; font-size: 0.85rem; }
+        .review-text { color: #b3b0cb; font-size: 0.9rem; line-height: 1.5; }
+
+        /* --- النوافذ المنبثقة والسلة --- */
+        .cart-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(11, 7, 30, 0.8); backdrop-filter: blur(8px); z-index: 200; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: 0.4s; }
+        .cart-modal.active { opacity: 1; pointer-events: auto; }
+        .cart-content { background: #160f33; border: 2px solid var(--light-purple); padding: 30px; border-radius: 20px; max-width: 500px; width: 90%; text-align: center; position: relative; }
+        .close-cart { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; color: #b3b0cb; }
+        .cart-items-list { max-height: 200px; overflow-y: auto; margin: 20px 0; text-align: right; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.04); padding: 10px 15px; border-radius: 10px; margin-bottom: 10px; }
+        .btn-checkout { background: linear-gradient(45deg, var(--primary-purple), var(--light-purple)); color: white; border: none; padding: 12px 35px; border-radius: 25px; font-size: 1rem; font-weight: bold; cursor: pointer; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+
+        .channels-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(11, 7, 30, 0.85); backdrop-filter: blur(8px); z-index: 500; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: 0.3s; }
+        .channels-modal.active { opacity: 1; pointer-events: auto; }
+        .channels-content { background: #160f33; border: 2px solid var(--primary-purple); padding: 35px 25px; border-radius: 20px; text-align: center; max-width: 450px; width: 90%; box-shadow: 0 0 30px rgba(123, 44, 191, 0.5); position: relative; }
+        .btn-link-item { display: flex; align-items: center; justify-content: center; gap: 15px; width: 100%; padding: 14px; margin-bottom: 15px; border-radius: 15px; text-decoration: none; font-weight: bold; color: white; font-size: 1.1rem; transition: 0.3s; }
+        .btn-link-ig { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
+        .btn-link-tg { background: linear-gradient(45deg, #0088cc, #24a1de); }
+        .btn-link-dc { background: linear-gradient(45deg, #5865f2, #404eed); }
+        .btn-link-item:hover { transform: translateY(-4px); box-shadow: 0 5px 15px rgba(255,255,255,0.1); }
+
+        .rating-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(11, 7, 30, 0.9); z-index: 300; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: 0.3s; }
+        .rating-modal.active { opacity: 1; pointer-events: auto; }
+        .rating-content { background: #160f33; border: 2px solid var(--light-purple); padding: 30px; border-radius: 20px; text-align: center; max-width: 450px; width: 90%; }
+        .rating-stars-input { display: flex; justify-content: center; gap: 10px; margin: 15px 0; font-size: 2rem; cursor: pointer; color: #444; }
+        .rating-stars-input i.active { color: #ffb13b; }
+        .rating-textarea { width: 100%; height: 80px; background: rgba(0,0,0,0.3); border: 1px solid rgba(157, 78, 221, 0.3); padding: 10px; color: white; border-radius: 10px; resize: none; margin-bottom: 15px; text-align: right; }
+        .btn-submit-review { background: var(--success-color); color: white; border: none; padding: 10px 25px; border-radius: 20px; font-weight: bold; cursor: pointer; width: 100%; }
+
+        .alert-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(11, 7, 30, 0.95); z-index: 400; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: 0.3s; }
+        .alert-modal.active { opacity: 1; pointer-events: auto; }
+        .alert-content { background: #1a0a2a; border: 2px solid #ffb13b; padding: 35px; border-radius: 20px; text-align: center; max-width: 400px; width: 85%; }
+        .btn-go-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: white; font-weight: bold; padding: 12px 25px; border-radius: 20px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; width: 100%; justify-content: center; }
+
+        footer { background: #04020a; padding: 25px 20px; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.9rem; color: #726e97; }
+
+        /* استعلامات الميديا لشاشات الموبايل */
+        @media (max-width: 768px) {
+            .header-right-nav { display: none; }
+            .brand-text { font-size: 1.2rem; }
+            .brand-monogram { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر الاحترافي المتوازن بمظهر الشعار المبكسل العائم -->
+    <header>
+        <!-- [جهة اليمين]: قائمة الأقسام والتنقل الذكي -->
+        <nav class="header-right-nav">
+            <a href="#heroSection" class="nav-link"><i class="fas fa-home"></i> الرئيسية</a>
+            <a href="#services" class="nav-link" onclick="filterServices('games')"><i class="fas fa-gamepad"></i> ألعاب وأنظمة</a>
+            <a href="#services" class="nav-link" onclick="filterServices('chat-social')"><i class="fas fa-comments"></i> تطبيقات</a>
+            <a href="#services" class="nav-link" onclick="filterServices('ai-design')"><i class="fas fa-brain"></i> الذكاء الاصطناعي</a>
+        </nav>
+
+        <!-- [المنتصف]: شعار بايت المبكسل العائم ذو التوهج الفخم بدون الشريط المزعج -->
+        <div class="header-center-logo">
+            <div class="logo-container" onclick="location.reload()">
+                <div class="brand-monogram">BY</div>
+                <div class="brand-text">منصة <span>بايت</span></div>
+            </div>
+        </div>
+
+        <!-- [جهة اليسار]: التحكم بالملف الشخصي والسلة التلقائية -->
+        <div class="header-left-actions">
+            <div id="userProfile" class="user-profile" style="display: none;">
+                <img id="userImg" src="" alt="user">
+                <span id="userName">المستخدم</span>
+            </div>
+            <div class="cart-icon-container" onclick="toggleCart()">
+                <i class="fas fa-shopping-basket"></i>
+                <div class="cart-badge" id="cartCount">0</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="stars-bg" id="starsBg"></div>
+
+    <!-- واجهة الترحيب وتسجيل الدخول بـ Google -->
+    <section class="hero" id="heroSection">
+        <h1>مرحباً بك في منصة بايت</h1>
+        <p>لتجربة تسوق متكاملة وحفظ طلباتك، يرجى تسجيل الدخول السريع.</p>
+        <button class="btn-google-login" id="loginBtn" onclick="mockGoogleLogin()">
+            <i class="fab fa-google" style="color: #ea4335;"></i> تسجيل الدخول عبر Google
+        </button>
+    </section>
+
+    <!-- الشريط المتحرك المستمر للتواصل (تم إضافة الديسكورد الرسمي) -->
+    <div class="ticker-container" onclick="toggleChannelsModal()">
+        <div class="ticker-wrapper">
+            <div class="ticker-text">
+                <span><i class="fas fa-star"></i> انقر هنا للانضمام لسيرفر الديسكورد وقنواتنا الرسمية <i class="fas fa-arrow-left"></i></span>
+                <span><i class="fab fa-discord"></i> سيرفر الديسكورد الرسمي متوفر الآن! <i class="fas fa-arrow-left"></i></span>
+                <span><i class="fas fa-star"></i> أهلاً بك في منصة بايت الرقمية للألعاب والتطبيقات <i class="fas fa-arrow-left"></i></span>
+            </div>
+            <div class="ticker-text">
+                <span><i class="fas fa-star"></i> انقر هنا للانضمام لسيرفر الديسكورد وقنواتنا الرسمية <i class="fas fa-arrow-left"></i></span>
+                <span><i class="fab fa-discord"></i> سيرفر الديسكورد الرسمي متوفر الآن! <i class="fas fa-arrow-left"></i></span>
+                <span><i class="fas fa-star"></i> أهلاً بك في منصة بايت الرقمية للألعاب والتطبيقات <i class="fas fa-arrow-left"></i></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- قسم الخدمات والاشتراكات -->
+    <section class="services-container" id="services">
+        <h2 class="section-title">قائمة الأقسام والتطبيقات</h2>
+        <div class="filter-buttons">
+            <button class="filter-btn active" id="btn-all" onclick="filterServices('all')">الكل</button>
+            <button class="filter-btn" id="btn-games" onclick="filterServices('games')">أنظمة وتطبيقات</button>
+            <button class="filter-btn" id="btn-chat-social" onclick="filterServices('chat-social')">تواصل واجتماعي</button>
+            <button class="filter-btn" id="btn-ai-design" onclick="filterServices('ai-design')">ذكاء اصطناعي وتصميم</button>
+        </div>
+
+        <div class="grid-services">
+            <!-- كارت بيع اليوزرات المضافة حديثاً -->
+            <div class="card" data-category="chat-social" data-brand="users">
+                <div class="stock-badge">متوفر</div>
+                <i class="fas fa-at"></i>
+                <h3>متجر اليوزرات الفخمة</h3>
+                <p>بيع يوزرات مميزة وثنائية وشبه ثلاثية لـ (تليجرام، سناب شات، إنستغرام، تيك توك، تويتر، وبليستيشن).</p>
+                <button class="btn-add-cart" onclick="addToCart('طلب يوزر مميز')"><i class="fas fa-plus"></i> إضافة للسلة</button>
+            </div>
+            <!-- 1. ستيم -->
+            <div class="card" data-category="games" data-brand="steam">
+                <div class="stock-badge">متوفر</div>
+                <i class="fab fa-steam"></i>
+                <h3>منصة ستيم</h3>
+                <p>تجهيز ودعم ملحقات الألعاب بأسعار تنافسية.</p>
+                <button class="btn-add-cart" onclick="addToCart('منصة ستيم')"><i class="fas fa-plus"></i> إضافة للسلة</button>
+            </div>
+            <!-- 2. بليستيشن بلس -->
+            <div class="card" data-category="games" data-brand="playstation">
+                <div class="stock-badge">متوفر</div>
+                <i class="fab fa-playstation"></i>
+                <h3>بليستيشن بلس</h3>
+                <p>توفير ميزات اللعب الجماعي لكافة الفئات.</p>
+                <button class="btn-add-cart" onclick="addToCart('بليستيشن بلس')"><i class="fas fa-plus"></i> إضافة للسلة</button>
+            </div>
+            <!-- 3. جيم باس -->
+            <div class="card" data-category="games" data-brand="xbox">
+                <div class="stock-badge">متوفر</div>
+                <i class="fab fa-xbox"></i>
+                <h3>إكس بوكس جيم باس</h3>
+                <p>المكتبة الترفيهية الشاملة لأجهزة الكونسول والحاسبة.</p>
+                <button class="btn-add-cart" onclick="addToCart('إكس بوكس جيم باس')"><i class="fas fa-plus"></i> إضافة للسلة</button>
+            </div>
+            <!-- 4. ويندوز 11 -->
+            <div class="card" data-category="games" data-brand="windows">
+                <div class="stock-badge">متوفر</div>
+                <i class="fab fa-windows"></i>
+                <h3>نظام ويندوز 11</h3>
+                <p>توفير النسخ الرقمية الأصلية المستقرة لـ Windows 11.</p>
+                <button class="btn-add-cart" onclick="addToCart('نظام ويندوز 11')"><i class="fas fa-plus"></i> إضافة للسلة</button>
+            </div>
+            <!-- 5. تليجرام بريميوم -->
+            <div class="card" data-category="chat-social" data-brand="telegram">
+                <div class="stock-badge">متوفر</div>
+                <i class="fab fa-telegram"></i>
+                <h3>تليجرام المطور</h3>
+                <p>ترقية الخصائص وسرعات التحميل للحسابات الشخصية.</p>
+                <button class="btn-add-cart" onclick="addToCart('تليجرام المطور')"><i class="fas fa-plus"></i> إضافة للسلة</button>
+            </div>
+            <!-- 6. ديسكورد نيترو -->
+            <div class="card" data-category="chat-social" data-brand="discord">
+                <div class="stock-badge">متوفر</div>
+                <i class="fab fa-discord"></i>
+                <h3>ديسكورد نيترو</h3>
+                <p>تطوير خصائص الخوادم الشخصية ورفع كفاءة البث.</p>
+                <button class="btn-add-cart" onclick="addToCart('ديسكورد نيترو')"><i class="fas fa-plus"></i> إضافة للسلة</button>
+            </div>
+            <!-- 7. يوتيوب بريميوم -->
+            <div class="card" data-category="chat-social" data-brand="youtube">
+                <div class="stock-badge">متوفر</div>
+                <i class="fab fa-youtube"></i>
+                <h3>يوتيوب المطور</h3>
+                <p>المشاهدة بدون إعلانات مع التشغيل بالخلفية وحفظ البيانات.</p>
+                <button class="btn-add-cart" onclick="addToCart('يوتيوب المطور')"><i class="fas fa-plus"></i> إضافة للسلة</button>
+            </div>
+            <!-- 8. كانفا -->
+            <div class="card" data-category="ai-design" data-brand="canva">
+                <div class="stock-badge">متوفر</div>
+                <i class="fas fa-palette"></i>
+                <h3>باقة كانفا</h3>
+                <p>أدوات التصميم المتقدمة والإنتاج الرقمي بدون قيود.</p>
+                <button class="btn-add-cart" onclick="addToCart('باقة كانفا')"><i class="fas fa-plus"></i> إضافة للسلة</button>
+            </div>
+            <!-- 9. جميناي -->
+            <div class="card" data-category="ai-design" data-brand="ai">
+                <div class="stock-badge">متوفر</div>
+                <i class="fas fa-wand-magic-sparkles"></i>
+                <h3>جميناي المتقدم</h3>
+                <p>الحلول الذكية ومعالجة البيانات المتطورة من Google.</p>
+                <button class="btn-add-cart" onclick="addToCart('جميناي المتقدم')"><i class="fas fa-plus"></i> إضافة للسلة</button>
+            </div>
+            <!-- 10. تشات جي بي تي -->
+            <div class="card" data-category="ai-design" data-brand="ai">
+                <div class="stock-badge">متوفر</div>
+                <i class="fas fa-robot"></i>
+                <h3>ChatGPT Plus</h3>
+                <p>الوصول الفوري والمستقر لأحدث نماذج المساعد الذكي.</p>
+                <button class="btn-add-cart" onclick="addToCart('ChatGPT Plus')"><i class="fas fa-plus"></i> إضافة للسلة</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأسئلة العامة -->
+    <section class="faq-section">
+        <h2 class="section-title">الأسئلة العامة والشرح</h2>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>كيف يتم استلام وتفعيل الخدمة بعد الطلب؟</span>
+                <i class="fas fa-chevron-down faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+                بمجرد تأكيد طلبك وإرساله، سيتم تحويلك مباشرة لحساب الإنستغرام الخاص بنا. يقوم موظف الدعم الفني بالتحقق من الطلب وتزويدك ببيانات التفعيل أو مفتاح التنشيط الأصلي في غضون دقائق معدودة بشكل رسمي وآمن.
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>هل مفاتيح ويندوز 11 المتوفرة أصلية وتدعم التحديثات؟</span>
+                <i class="fas fa-chevron-down faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+                نعم، جميع مفاتيح تنشيط ويندوز 11 أصلية ومعتمدة 100% من Microsoft. ترتبط بجهازك مدى الحياة وتدعم جميع التحديثات الأمنية والرسمية بشكل طبيعي دون أي مشاكل.
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم تقييمات العملاء -->
+    <section class="reviews-section">
+        <h2 class="section-title">آراء وتقييمات العملاء</h2>
+        <div class="reviews-grid" id="reviewsGrid">
+            <div class="review-card">
+                <div class="review-header">
+                    <strong>أحمد مصطفى</strong>
+                    <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                </div>
+                <div class="review-text">عاشت ايدكم تفعيل ويندوز 11 صار بـ 5 دقايق و أصلي وسريع جداً 
+        </div>
+    </section>
+
+    <!-- واجهة روابط التواصل الاجتماعي (تم إضافة الديسكورد هنا أيضاً) -->
+    <div class="channels-modal" id="channelsModal">
+        <div class="channels-content">
+            <span class="close-cart" onclick="toggleChannelsModal()">&times;</span>
+            <h2 style="margin-bottom: 20px;"><i class="fas fa-hashtag" style="color:var(--light-purple);"></i> قنواتنا الرسمية</h2>
+            <p style="color:#b3b0cb; margin-bottom: 25px; font-size: 0.95rem;">تابع قنواتنا الرسمية لمعرفة آخر العروض وتفاصيل التحديثات المستمرة:</p>
+            <a href="https://www.instagram.com/byte_iq/" class="btn-link-item btn-link-ig" target="_blank">
+                <i class="fab fa-instagram"></i> حساب الإنستغرام رسمي (@byte_iq)
+            </a>
+            <a href="https://t.me/ByteStoreIQ" class="btn-link-item btn-link-tg" target="_blank">
+                <i class="fab fa-telegram-plane"></i> قناة التليجرام الرسمية
+            </a>
+            <a href="https://discord.gg/Tcf2zDag" class="btn-link-item btn-link-dc" target="_blank">
+                <i class="fab fa-discord"></i> سيرفر الديسكورد الرسمي
+            </a>
+        </div>
+    </div>
+
+    <!-- واجهة السلة -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+            <h3><i class="fas fa-shopping-cart"></i> سلة طلباتك</h3>
+            <div class="cart-items-list" id="cartItemsList"></div>
+            <button class="btn-checkout" onclick="checkoutOrder()"><i class="fas fa-check-double"></i> إرسال وتأكيد الطلب</button>
+        </div>
+    </div>
+
+    <!-- واجهة نظام التقييم -->
+    <div class="rating-modal" id="ratingModal">
+        <div class="rating-content">
+            <h2><i class="fas fa-star" style="color:#ffb13b;"></i> تقييم الخدمة</h2>
+            <p style="color:#b3b0cb; margin: 10px 0; font-size: 0.9rem;">رأيك يهمنا! يرجى تقييم تجربتك معنا لإظهارها بالموقع:</p>
+            <div class="rating-stars-input" id="starsInput">
+                <i class="fas fa-star" onclick="setRating(1)"></i><i class="fas fa-star" onclick="setRating(2)"></i><i class="fas fa-star" onclick="setRating(3)"></i><i class="fas fa-star" onclick="setRating(4)"></i><i class="fas fa-star" onclick="setRating(5)"></i>
+            </div>
+            <textarea class="rating-textarea" id="reviewText" placeholder="اكتب تعليقك هنا عن جودة الخدمة..."></textarea>
+            <button class="btn-submit-review" onclick="submitReview()">نشر التقييم ومتابعة الطلب</button>
+        </div>
+    </div>
+
+    <!-- واجهة تنبيه الدفع -->
+    <div class="alert-modal" id="alertModal">
+        <div class="alert-content">
+            <i class="fas fa-credit-card" style="font-size:3rem; color:#ffb13b; margin-bottom:15px; display:block;"></i>
+            <h2>الدفع الإلكتروني قريباً!</h2>
+            <p style="color:#b3b0cb; margin-top:10px; font-size:0.95rem;">اضغط أدناه للانتقال إلى حساب الإنستغرام ومراسلة البيج بتفاصيل طلبك لإكمال التفعيل الفوري.</p>
+            <a href="#" id="instagramLink" class="btn-go-ig" target="_blank" onclick="closeAlert()"><i class="fab fa-instagram"></i> الانتقال للمراسلة والبيج الرسمي</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © 2026 | تم إنشاء وتطوير الموقع بواسطة <strong>شركة بايت الرقمية (Byte)</strong></p>
+    </footer>
+
+    <script>
+        // --- توليد النجوم الخلفية ---
+        const bg = document.getElementById('starsBg');
+        for (let i = 0; i < 40; i++) {
+            const star = document.createElement('div'); star.classList.add('star');
+            star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+            star.style.setProperty('--opacity', Math.random());
+            star.style.width = star.style.height = `${Math.random() * 3}px`;
+            star.style.top = `${Math.random() * 100}%`; star.style.left = `${Math.random() * 100}%`;
+            bg.appendChild(star);
+        }
+
+        function toggleChannelsModal() { document.getElementById('channelsModal').classList.toggle('active'); }
+
+        // --- نظام تسجيل دخول Google ---
+        window.onload = function() {
+            const savedName = localStorage.getItem('byte_user_name');
+            const savedImg = localStorage.getItem('byte_user_img');
+            if (savedName && savedImg) displayUser(savedName, savedImg);
+        }
+        function mockGoogleLogin() {
+            const mockName = "مستخدم بايت";
+            const mockImg = "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
+            localStorage.setItem('byte_user_name', mockName);
+            localStorage.setItem('byte_user_img', mockImg);
+            displayUser(mockName, mockImg);
+        }
+        function displayUser(name, img) {
+            document.getElementById('heroSection').style.display = 'none';
+            document.getElementById('userProfile').style.display = 'flex';
+            document.getElementById('userName').innerText = name;
+            document.getElementById('userImg').src = img;
+        }
+
+        // --- نظام سلة المشتريات ---
+        let cart = [];
+        function addToCart(serviceName) { if(!cart.includes(serviceName)) { cart.push(serviceName); updateCartUI(); } }
+        function removeFromCart(serviceName) { cart = cart.filter(item => item !== serviceName); updateCartUI(); }
+        function toggleCart() { document.getElementById('cartModal').classList.toggle('active'); }
+        function updateCartUI() {
+            document.getElementById('cartCount').innerText = cart.length;
+            const listContainer = document.getElementById('cartItemsList'); listContainer.innerHTML = '';
+            if(cart.length === 0) { listContainer.innerHTML = '<p style="text-align:center; color:#726e97; padding:15px;">السلة فارغة.</p>'; return; }
+            cart.forEach(item => {
+                const div = document.createElement('div'); div.classList.add('cart-item');
+                div.innerHTML = `<span>${item}</span><button style="background:none; border:none; color:#ff4d4d; cursor:pointer;" onclick="removeFromCart('${item}')"><i class="fas fa-trash-alt"></i></button>`;
+                listContainer.appendChild(div);
+            });
+        }
+
+        // --- نظام التقييم والارسال ---
+        let selectedRating = 5;
+        function checkoutOrder() {
+            if(cart.length === 0) { alert('الرجاء إضافة عناصر للسلة!'); return; }
+            document.getElementById('cartModal').classList.remove('active');
+            setRating(5);
+            document.getElementById('reviewText').value = "";
+            document.getElementById('ratingModal').classList.add('active');
+        }
+
+        function setRating(rating) {
+            selectedRating = rating;
+            const stars = document.querySelectorAll('#starsInput i');
+            stars.forEach((star, index) => {
+                if(index < rating) star.classList.add('active');
+                else star.classList.remove('active');
+            });
+        }
+
+        function submitReview() {
+            const comment = document.getElementById('reviewText').value.trim();
+            const author = localStorage.getItem('byte_user_name') || "عميل متجر بايت";
+            if(comment !== "") {
+                const grid = document.getElementById('reviewsGrid');
+                const card = document.createElement('div');
+                card.classList.add('review-card');
+                let starsHtml = "";
+                for(let i=0; i<selectedRating; i++) starsHtml += '<i class="fas fa-star"></i>';
+                card.innerHTML = `<div class="review-header"><strong>${author}</strong><div class="review-stars">${starsHtml}</div></div><div class="review-text">${comment}</div>`;
+                grid.insertBefore(card, grid.firstChild);
+            }
+            document.getElementById('ratingModal').classList.remove('active');
+            document.getElementById('instagramLink').href = `https://www.instagram.com/byte_iq/`;
+            document.getElementById('alertModal').classList.add('active');
+            cart = [];
+            updateCartUI();
+        }
+
+        function closeAlert() { document.getElementById('alertModal').classList.remove('active'); }
+
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            const answer = item.querySelector('.faq-answer');
+            item.classList.toggle('active');
+            if (item.classList.contains('active')) answer.style.maxHeight = answer.scrollHeight + "px";
+            else answer.style.maxHeight = "0";
+        }
+
+        function filterServices(category) {
+            const buttons = document.querySelectorAll('.filter-btn'); buttons.forEach(btn => btn.classList.remove('active'));
+            if(category === 'all') document.getElementById('btn-all').classList.add('active');
+            if(category === 'games') document.getElementById('btn-games').classList.add('active');
+            if(category === 'chat-social') document.getElementById('btn-chat-social').classList.add('active');
+            if(category === 'ai-design') document.getElementById('btn-ai-design').classList.add('active');
+
+            const cards = document.querySelectorAll('.grid-services .card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) card.style.display = 'block';
+                else card.style.display = 'none';
+            });
+        }
+
+        window.onclick = function(e) {
+            if(e.target == document.getElementById('channelsModal')) document.getElementById('channelsModal').classList.remove('active');
+            if(e.target == document.getElementById('alertModal')) document.getElementById('alertModal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
